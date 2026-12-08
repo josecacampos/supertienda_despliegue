@@ -28,7 +28,10 @@ SECRET_KEY = 'django-insecure-yuxxm4%p3^vikhut$&^0=$+qsvd)msm^1909n$a=#^ip^%q7sm
 DEBUG = False
 
 ALLOWED_HOSTS = []
-
+##configuracion de entorno
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 # Application definition
 
