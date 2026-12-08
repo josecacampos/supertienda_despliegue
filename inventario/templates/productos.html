@@ -1,0 +1,338 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos</title>
+    <style>
+        /* Contenedor superior para el botón de regreso */
+.barra-navegacion {
+    max-width: 1200px;
+    margin: 25px auto 0 auto;
+    padding: 0 20px;
+}
+
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(27, 59, 43, 0.15);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-volver:hover {
+    background-color: var(--verde-oscuro);
+    transform: translateX(-3px); /* Pequeño efecto hacia la izquierda al pasar el mouse */
+}
+
+        :root {
+            --verde-oscuro: #1B3B2B;
+            --verde-oscuro-hover: #12291D;
+            --verde-oliva: #556B2F;
+            --verde-oliva-claro: #E9EFE2;
+            --fondo-pagina: #F5F7F2;
+            --texto-principal: #1E2420;
+            --texto-secundario: #5A655E;
+            --blanco: #FFFFFF;
+            --rojo-agotado: #9E2A2B;
+            --rojo-fondo: #FDECEC;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--fondo-pagina);
+            color: var(--texto-principal);
+        }
+
+        /* Encabezado */
+        .header-catalogo {
+            background-color: var(--verde-oscuro);
+            color: var(--blanco);
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--verde-oliva);
+        }
+
+        .header-catalogo h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-catalogo p {
+            color: var(--verde-oliva-claro);
+            font-size: 1rem;
+        }
+
+        /* Contenedor principal */
+        .contenedor {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Cuadrícula de productos */
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        /* Tarjeta individual */
+        .card-producto {
+            background-color: var(--blanco);
+            border: 1px solid #DCE3D5;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 10px rgba(27, 59, 43, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(27, 59, 43, 0.14);
+        }
+
+        /* Contenedor de imagen y estado */
+    .card-imagen-box {
+    position: relative;
+    width: 100%;
+    height: 380px; 
+    padding: 38px 15px 15px 15px; 
+    background-color: var(--blanco); 
+    border-bottom: 1px solid #EAEFE4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+        .card-imagen-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sin-imagen {
+            color: var(--verde-oliva);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Etiqueta de Disponible / Agotado */
+        .badge-estado {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .disponible {
+            background-color: var(--verde-oliva);
+            color: var(--blanco);
+        }
+
+        .agotado {
+            background-color: var(--rojo-agotado);
+            color: var(--blanco);
+        }
+
+        /* Código del producto */
+        .badge-codigo {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: rgba(27, 59, 43, 0.85);
+            color: var(--blanco);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-family: monospace;
+        }
+
+        /* Cuerpo de la tarjeta */
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .producto-marca {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--verde-oliva);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .producto-nombre {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--verde-oscuro);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .producto-presentacion {
+            font-size: 0.9rem;
+            color: var(--texto-secundario);
+            margin-bottom: 16px;
+            background-color: var(--fondo-pagina);
+            padding: 5px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        /* Pie de tarjeta con precio */
+        .card-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid #EAEFE4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .precio-venta {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--verde-oscuro);
+        }
+
+        .btn-detalle {
+            background-color: var(--verde-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-detalle:hover {
+            background-color: var(--verde-oliva);
+        }
+
+        .btn-deshabilitado {
+            background-color: #B0B8B3;
+            cursor: not-allowed;
+        }
+
+        .vacio-mensaje {
+            text-align: center;
+            padding: 50px;
+            background: var(--blanco);
+            border-radius: 10px;
+            color: var(--texto-secundario);
+            grid-column: 1 / -1;
+        }
+    .logo-img {
+    height: 85px; 
+    width: auto;  
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+    </style>
+</head>
+<body>
+
+    <header class="header-catalogo">
+        <div class="header-contenido">
+            <!-- Logo (al hacer clic también regresa al index) -->
+            <a href="{% url 'index' %}" class="logo-link">
+                 <img src="/media/admin-interface/logo/images_77tldGB.jpg" alt="Logo Supertienda" class="logo-img">
+            </a>
+
+            <!-- Título central -->
+            <div class="header-titulos">
+                <h1>Nuestros Productos</h1>
+                <p>Explora nuestro catálogo actualizado</p>
+            </div>
+
+            <!-- Botón de regreso integrado -->
+            <a href="{% url 'index' %}" class="btn-volver">
+                &#8592; Volver al Inicio
+            </a>
+        </div>
+    </header>
+    
+
+    <main class="contenedor">
+
+    <main class="contenedor">
+        <div class="grid-productos">
+            {% for p in productos %}
+                <article class="card-producto">
+                    <div class="card-imagen-box">
+                        <!-- Código del producto -->
+                        <span class="badge-codigo">#{{ p.codigo }}</span>
+
+                        <!-- Estado Disponible / Agotado -->
+                        {% if p.accion %}
+                            <span class="badge-estado disponible">Disponible</span>
+                        {% else %}
+                            <span class="badge-estado agotado">Agotado</span>
+                        {% endif %}
+
+                        <!-- Imagen del producto con validación por si está vacía -->
+                        {% if p.foto %}
+                            <img src="{{ p.foto.url }}" alt="{{ p.nombre }}">
+                        {% else %}
+                            <span class="sin-imagen">Sin imagen disponible</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-body">
+                        <span class="producto-marca">{{ p.marca }}</span>
+                        <h2 class="producto-nombre">{{ p.nombre }}</h2>
+                        <span class="producto-presentacion">{{ p.present }}</span>
+
+                        <div class="card-footer">
+                            <!-- Precio formateado a 2 decimales -->
+                            <span class="precio-venta">Q {{ p.precio|floatformat:2 }}</span>
+
+                            
+                             </div>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="vacio-mensaje">
+                    <h3>No hay productos registrados en este momento.</h3>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+     <footer>
+    <p>&copy; 2026 SUPER TIENDA. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

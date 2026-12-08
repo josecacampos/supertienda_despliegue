@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comentarios</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333333;
+            font-size: 1.4rem;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444444;
+            font-size: 0.9rem;
+        }
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0d6efd;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+        .char-hint {
+            display: block;
+            text-align: right;
+            font-size: 0.75rem;
+            color: #777777;
+            margin-top: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0b5ed7;
+        }
+        .alert {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Déjanos tu comentario</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- UN SOLO FORMULARIO que envía los datos a la vista actual (comentario1) -->
+    <form method="POST" action="">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Escribe tu nombre" required>
+        </div>
+
+        <div class="form-group">
+            <label for="coment">Déjanos tu comentario</label>
+            <textarea id="coment" name="coment" maxlength="250" placeholder="Escribe aquí (máximo 250 caracteres)..." required></textarea>
+            <span class="char-hint">Máx. 250 caracteres</span>
+        </div> <!-- Faltaba cerrar este div -->
+
+        <!-- El botón DEBE estar dentro de este mismo form -->
+        <button type="submit">Enviar y volver al inicio</button>
+    </form>
+</div>
+
+</body>
+
+</html>
