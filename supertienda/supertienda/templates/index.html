@@ -1,0 +1,348 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Tienda</title>
+  <style>
+  .comentarios-seccion {
+    max-width: 1100px; /* Más ancho para que quepan bien las 3 columnas */
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.comentarios-lista {
+    display: grid;
+    /* Crea 3 columnas del mismo ancho; si la pantalla es muy pequeña (móvil), las apila */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; /* Espacio horizontal y vertical entre tarjetas */
+}
+
+.comentario-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease;
+}
+
+.comentario-card:hover {
+    transform: translateY(-3px);
+}
+
+.comentario-texto {
+    margin: 0;
+    color: #4a4a4a;
+    line-height: 1.5;
+    padding-left: 0; /* Quitamos el margen izquierdo para aprovechar mejor el ancho de la tarjeta */
+}
+
+
+.comentarios-titulo {
+    font-size: 1.5rem;
+    color: #222;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0dcd3;
+    padding-bottom: 8px;
+}
+
+
+
+.comentario-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease;
+}
+
+.comentario-card:hover {
+    transform: translateY(-2px);
+}
+
+.comentario-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.comentario-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #2c3e50; /* Color del círculo */
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.comentario-autor {
+    font-size: 1.05rem;
+    color: #1a1a1a;
+    text-transform: capitalize; /* Corrige nombres como "maria" o "ALejandro" */
+}
+
+
+
+.sin-comentarios {
+    color: #777;
+    font-style: italic;
+}
+
+
+
+    :root {
+      --verde-oscuro: #244711;
+      --verde-lima: #a3b33c;
+      --beige-fondo: #c5b4a7;
+      --beige-claro: #dfcfc4;
+      --naranja-acento: #d95d28;
+      --fondo-pagina: #f7f6f2;
+      --texto-oscuro: #1d2618;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo-pagina);
+      color: var(--texto-oscuro);
+      line-height: 1.6;
+    }
+
+    /* Encabezado principal */
+    header {
+      background-color: var(--verde-oscuro);
+      border-bottom: 8px solid var(--verde-lima);
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    /* Contenedor adaptado para tu imagen */
+    .logo-img {
+      width: 75px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 4px;
+      background-color: var(--beige-fondo);
+    }
+
+    .brand h1 {
+      color: var(--verde-lima);
+      font-weight: 400;
+      letter-spacing: 2px;
+      font-size: 1.8rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--verde-lima);
+    }
+
+    /* Sección Hero */
+    .hero {
+      background-color: var(--beige-claro);
+      padding: 3rem 5%;
+      text-align: center;
+      border-bottom: 1px solid var(--beige-fondo);
+    }
+
+    .hero h2 {
+      color: var(--verde-oscuro);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      color: #4a443f;
+    }
+
+    .btn-primary {
+      background-color: var(--naranja-acento);
+      color: #ffffff;
+      padding: 0.8rem 1.8rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.3s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    /* Cuadrícula de productos */
+    .container {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 5%;
+    }
+
+    .section-title {
+      color: var(--verde-oscuro);
+      margin-bottom: 1.5rem;
+      border-left: 5px solid var(--verde-lima);
+      padding-left: 0.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--beige-claro);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-img {
+      background-color: var(--beige-fondo);
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+    }
+
+    .card-body {
+      padding: 1.2rem;
+    }
+
+    .card-body h3 {
+      color: var(--verde-oscuro);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .price {
+      color: var(--naranja-acento);
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .btn-card {
+      width: 100%;
+      background-color: var(--verde-oscuro);
+      color: var(--verde-lima);
+      border: none;
+      padding: 0.6rem;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-card:hover {
+      background-color: #1b360c;
+    }
+
+    /* Pie de página */
+    footer {
+      background-color: var(--verde-oscuro);
+      color: var(--beige-claro);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 4rem;
+      border-top: 5px solid var(--verde-lima);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <!-- Guarda tu logo recortado como "logo.png" en la misma carpeta que este index.html -->
+      <img src="{% static 'images.jpg' %}" alt="Logo Super Tienda" class="logo-img">
+      <h1>SUPER TIENDA</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="admin">Login</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <h2>Productos frescos directo a tu mesa</h2>
+    <p>Encuentra frutas, verduras y abarrotes seleccionados con la mejor calidad y al mejor precio.</p>
+    <a href="{% url 'productos' %}" class="btn-primary">Catálogo</a>
+     <a href= "{% url 'comentarios' %}" class='btn-primary' %>Comentario</a>
+  </section>
+<h3>TUS COMENTARIOS NOS HACEN SER MEJORES... </h3>
+<section class="comentarios-seccion">
+    <div class="comentarios-lista">
+        {% for c in comentarios %}
+            <div class="comentario-card">
+                <div class="comentario-header">
+                    <!-- Avatar automático con la primera letra del nombre -->
+                    <div class="comentario-avatar">{{ c.nombre|first|upper }}</div>
+                    <strong class="comentario-autor">{{ c.nombre }}</strong>
+                </div>
+                <p class="comentario-texto">{{ c.coment }}</p>
+            </div>
+        {% empty %}
+            <p class="sin-comentarios">Aún no hay comentarios. ¡Sé el primero en opinar!</p>
+        {% endfor %}
+</div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 SUPER TIENDA. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

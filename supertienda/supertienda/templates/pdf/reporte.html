@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Informe de Ventas Seleccionadas</title>
+    <style>
+        /* Configuración de página para xhtml2pdf */
+        @page {
+            size: letter portrait;
+            margin: 1.5cm;
+            @frame footer_frame {
+                -pdf-frame-content: footer_content;
+                left: 1.5cm;
+                width: 18.5cm;
+                top: 26.2cm;
+                height: 1cm;
+            }
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            color: #333333;
+        }
+
+        /* Encabezado */
+        .header-table {
+            width: 100%;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .titulo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .subtitulo {
+            font-size: 11px;
+            color: #666666;
+            margin-top: 4px;
+        }
+
+        .resumen-box {
+            text-align: right;
+            font-size: 11px;
+        }
+
+        /* Tabla principal de ventas */
+        .tabla-ventas {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .tabla-ventas th {
+            background-color: #2c3e50;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 8px;
+            border: 1px solid #2c3e50;
+        }
+
+        .tabla-ventas td {
+            padding: 7px 8px;
+            border-bottom: 1px solid #dddddd;
+            border-left: 1px solid #eeeeee;
+            border-right: 1px solid #eeeeee;
+        }
+
+        .fila-par {
+            background-color: #f9f9f9;
+        }
+
+        .texto-derecha {
+            text-align: right;
+        }
+
+        .texto-centro {
+            text-align: center;
+        }
+
+        /* Fila de Total General */
+        .total-row td {
+            background-color: #ecf0f1;
+            font-weight: bold;
+            font-size: 12px;
+            color: #2c3e50;
+            border-top: 2px solid #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            padding: 10px 8px;
+        }
+
+        /* Pie de página */
+        #footer_content {
+            text-align: center;
+            font-size: 9px;
+            color: #777777;
+            border-top: 1px solid #cccccc;
+            padding-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <table class="header-table">
+        <tr>
+            <td style="width: 65%;">
+                <p class="titulo">INFORME DE VENTAS</p>
+                <p class="subtitulo">Resumen de registros seleccionados desde administración</p>
+            </td>
+            <td class="resumen-box" style="width: 35%;">
+                <strong>Registros incluidos:</strong> {{ ventas|length }}<br>
+                <strong>Moneda:</strong> Quetzales (GTQ)
+            </td>
+        </tr>
+    </table>
+
+    <!-- Tabla de datos -->
+    <table class="tabla-ventas">
+        <thead>
+            <tr>
+                <th style="width: 10%;" class="texto-centro">ID</th>
+                <th style="width: 24%;">Fecha y Hora</th>
+                <th style="width: 24%;">Cliente</th>
+                <th style="width: 24%;">Vendedor</th>
+                <th style="width: 18%;" class="texto-derecha">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for venta in ventas %}
+            <tr class="{% cycle '' 'fila-par' %}">
+                <td class="texto-centro">#{{ venta.id }}</td>
+                <td>{{ venta.fecha_hora|date:"d/m/Y H:i" }}</td>
+                <td>{{ venta.cliente }}</td>
+                <td>{{ venta.vendedor }}</td>
+                <td class="texto-derecha">Q {{ venta.total|floatformat:2 }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="texto-centro">No hay ventas seleccionadas para mostrar.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="total-row">
+                <td colspan="4" class="texto-derecha">TOTAL GENERAL:</td>
+                <td class="texto-derecha">Q {{ Total|floatformat:2 }}</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Pie de página fijo en cada hoja -->
+    <div id="footer_content">
+        Página <pdf:pagenumber> de <pdf:pagecount>
+    </div>
+
+</body>
+</html>
